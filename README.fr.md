@@ -417,6 +417,22 @@ opencode-termux doctor
 
 Si le problème persiste, ouvrez une [issue](https://github.com/C04-wq/opencode-termux/issues) avec votre version Android, le résultat de `uname -m`, la version OpenCode, la commande concernée et le message d’erreur complet. Supprimez les clés API, jetons et autres secrets des journaux avant de les partager.
 
+### `opencode pair --remote` affiche « Command cancelled »
+
+La première fois que l’accès distant est activé, OpenCode arrête le service en arrière-plan pour associer le tunnel, puis le redémarre. Si la commande est lancée depuis un shell géré par ce service (par exemple, dans une session OpenCode), l’arrêt du service tue aussi le processus `pair`, et la TUI affiche `Command cancelled`.
+
+Lancez la commande depuis un shell Termux normal la première fois :
+
+```bash
+opencode pair --remote --yes
+```
+
+Si elle a été annulée, relancez-la simplement. La route distante est déjà enregistrée dans `~/.config/opencode/service.json`, donc l’exécution suivante la réutilise et affiche le lien sans redémarrer le service. Rappelez-vous que `--remote` expose le serveur à Internet ; lorsqu’il n’est plus nécessaire, désactivez-le avec :
+
+```bash
+opencode service set remote false
+```
+
 ## 🗑️ Désinstallation
 
 Pour supprimer l’installation Termux gérée :
